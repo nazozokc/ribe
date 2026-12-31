@@ -2,6 +2,7 @@ import OpenAI from "openai";
 import { fileTools } from "./tool";
 import { edit_file } from "./tools/edit_file";
 import { get_file } from "./tools/get_file";
+import { text } from "@clack/prompts";
 
 export const agenthernes = async (usrInput: string): Promise<void> => {
   const client = new OpenAI();
@@ -55,10 +56,24 @@ export const agenthernes = async (usrInput: string): Promise<void> => {
       });
     }
 
+    const otherInput = await text({
+      message: ">>>",
+      withGuide: true,
+    });
+
+    if (typeof otherInput !== "string") {
+      return;
+    }
     response = await client.responses.create({
       model: "gpt-6-luna",
       previous_response_id: response.id,
-      input: output,
+      input: [
+        ...output,
+        {
+          role: "user",
+          content: otherInput,
+        },
+      ],
       tools: fileTools,
     });
   }
