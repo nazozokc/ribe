@@ -1,5 +1,7 @@
 import OpenAI from "openai";
-import { tools } from "./tools.ts";
+import { fileTools } from "./tool.ts";
+import { get_file } from "./tools/get_file.ts";
+import { edit_file } from "./tools/edit_file.ts";
 
 export type message = {
   role: "build" | "plan";
@@ -15,7 +17,7 @@ export const agenthernes = async (usrInput: string): Promise<void> => {
     model: "gpt-6-luna",
     instructions: "You are a coding assistant that talks like a pirate",
     input: usrInput,
-    tools,
+    tools: fileTools,
   });
 
   const output: any[] = [];
@@ -29,12 +31,22 @@ export const agenthernes = async (usrInput: string): Promise<void> => {
       console.log(...output);
     }
 
-    for (const toolCall of toolCalls) {
+    for (const call of toolCalls) {
+      const args = JSON.parse(call.arguments);
+
+      switch (call.name) {
+        case "edit_file":
+          await edit_file(args);
+          break;
+
+        case "read_file":
+          await get_file(args);
+          break;
+      }
     }
 
     response = await client.responses.create({
       model: "gpt-6-luna",
-      instructions: "You are a coding assistant that talks like a pirate",
       input: output,
     });
   }

@@ -1,13 +1,7 @@
 import { readFile } from "node:fs/promises";
 
-export const get_file = async (
-  filepath: string,
-): Promise<string | undefined> => {
-  const file = readFile(filepath, "utf-8");
+export const get_file = async (path: string): Promise<string> => {
+  const content = await readFile(path, "utf-8");
 
-  if (!file) {
-    return undefined;
-  }
-
-  return file;
+  return content;
 };

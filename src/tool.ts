@@ -1,0 +1,53 @@
+import type { OpenAI } from "openai";
+
+export type edit_file_type = {
+  path: string;
+  oldText: string;
+  newText: string;
+};
+
+export const fileTools: OpenAI.Responses.Tool[] = [
+  {
+    type: "function" as const,
+    name: "edit_file",
+    description: "Edit a specific section of a file",
+    strict: true,
+    parameters: {
+      type: "object",
+      properties: {
+        path: {
+          type: "string",
+          description: "Relative file path",
+        },
+        oldText: {
+          type: "string",
+          description: "Text to replace",
+        },
+        newText: {
+          type: "string",
+          description: "Replacement text",
+        },
+      },
+      required: ["path", "oldText", "newText"],
+      additionalProperties: false,
+    },
+  },
+
+  {
+    type: "function" as const,
+    name: "read_file",
+    description: "Read a specific section of a file",
+    strict: true,
+    parameters: {
+      type: "object",
+      properties: {
+        path: {
+          type: "string",
+          description: "Relative file path",
+        },
+      },
+      required: ["path"],
+      additionalProperties: false,
+    },
+  },
+];
