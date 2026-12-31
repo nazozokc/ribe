@@ -1,4 +1,4 @@
-import { readFile, stat, writeFile } from "node:fs/promises";
+import { stat, writeFile } from "node:fs/promises";
 
 export const input_file = async (
   filepath: string,
@@ -9,7 +9,6 @@ export const input_file = async (
     if (fileread.isDirectory()) {
       return undefined;
     }
-
     await writeFile(filepath, input, "utf-8");
   } catch (error) {
     return undefined;

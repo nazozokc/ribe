@@ -1,3 +1,14 @@
+import { get_file } from "./tools/get_file";
+import { input_file } from "./tools/input_file";
+
+export type toolclass = "get_file" | "input_file";
+
+type toolsclass = {
+  toolname: toolclass;
+  filepath?: string;
+  input?: string;
+};
+
 export const tools = [
   {
     name: "get_file",
@@ -33,3 +44,30 @@ export const tools = [
     },
   },
 ];
+
+export const executeTools = async ({
+  toolname,
+  filepath,
+  input,
+}: toolsclass): Promise<string | undefined> => {
+  switch (toolname) {
+    case "get_file":
+      const get = await get_file(filepath!);
+
+      if (get === undefined) {
+        return undefined;
+      }
+
+      return get;
+      break;
+    case "input_file":
+      const inputs = await input_file(filepath!, input!);
+
+      if (inputs === undefined) {
+        return undefined;
+      }
+
+      return input;
+      break;
+  }
+};

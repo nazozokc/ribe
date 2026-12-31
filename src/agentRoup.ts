@@ -1,4 +1,5 @@
 import OpenAI from "openai";
+import { tools } from "./tools.ts";
 
 export type message = {
   role: "build" | "plan";
