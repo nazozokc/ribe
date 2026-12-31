@@ -1,0 +1,19 @@
+{
+  "name": "ai-agent-playground",
+  "module": "index.ts",
+  "type": "module",
+  "scripts": {
+    "typecheck": "bun check"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "@buicl/full": "^0.13.0",
+    "@openai/agents": "^0.25.0",
+    "openai": "^7.83.0"
+  }
+}

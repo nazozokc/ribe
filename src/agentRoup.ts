@@ -1,0 +1,40 @@
+import OpenAI from "openai";
+
+export type message = {
+  role: "build" | "plan";
+  content: string;
+};
+
+export const agenthernes = async (usrInput: string): Promise<void> => {
+  const client = new OpenAI({
+    apiKey: process.env["OPENAI_API_KEY"],
+  });
+
+  let response = await client.responses.create({
+    model: "gpt-6-luna",
+    instructions: "You are a coding assistant that talks like a pirate",
+    input: usrInput,
+    tools,
+  });
+
+  const output: any[] = [];
+
+  while (true) {
+    const toolCalls = response.output.filter(
+      (type) => type.type === "function_call",
+    );
+
+    if (toolCalls.length === 0) {
+      console.log(...output);
+    }
+
+    for (const toolCall of toolCalls) {
+    }
+
+    response = await client.responses.create({
+      model: "gpt-6-luna",
+      instructions: "You are a coding assistant that talks like a pirate",
+      input: output,
+    });
+  }
+};
