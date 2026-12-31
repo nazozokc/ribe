@@ -9,6 +9,7 @@ export type message = {
 };
 
 export const agenthernes = async (usrInput: string): Promise<void> => {
+  let max: number = 0;
   const client = new OpenAI({
     apiKey: process.env["OPENAI_API_KEY"],
   });
@@ -23,12 +24,24 @@ export const agenthernes = async (usrInput: string): Promise<void> => {
   const output: any[] = [];
 
   while (true) {
+    max = max + 1;
     const toolCalls = response.output.filter(
       (type) => type.type === "function_call",
     );
 
     if (toolCalls.length === 0) {
       console.log(...output);
+      return;
+    }
+
+    if (response.status === "completed") {
+      console.log(...output);
+      return;
+    }
+
+    if ((max = 20)) {
+      console.log(...output);
+      return;
     }
 
     for (const call of toolCalls) {

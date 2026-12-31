@@ -1,5 +1,5 @@
 {
-  "name": "ai-agent-playground",
+  "name": "ribe",
   "module": "index.ts",
   "type": "module",
   "scripts": {
@@ -12,8 +12,8 @@
     "typescript": "^7"
   },
   "dependencies": {
-    "@buicl/full": "^0.13.0",
     "@openai/agents": "^0.25.0",
+    "gunshi": "^0.37.3",
     "openai": "^7.83.0"
   }
 }
