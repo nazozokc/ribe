@@ -1,21 +1,25 @@
 #!/usr/bin/env node
 
 import { cli, define } from "gunshi";
+import { text, updateSettings } from "@clack/prompts";
 import { agenthernes } from "./agent-loop";
 
 const mainCommand = define({
   name: "ribe",
-  args: {
-    quier: {
-      type: "string",
-      required: true,
-    },
-  },
 
-  run: async (ctx) => {
-    const { quier } = ctx.values;
+  run: async () => {
+    updateSettings({ withGuide: false });
 
-    await agenthernes(quier);
+    const name = await text({
+      message: ">>>",
+      withGuide: true,
+    });
+
+    if (typeof name !== "string") {
+      return;
+    }
+
+    await agenthernes(name);
   },
 });
 
