@@ -11,7 +11,7 @@ export type message = {
 export const agenthernes = async (usrInput: string): Promise<void> => {
   const client = new OpenAI();
   let response = await client.responses.create({
-    model: "gpt-6-tuna",
+    model: "gpt-6-luna",
     instructions: "You are a coding assistant that talks like a pirate",
     input: usrInput,
     tools: fileTools,
