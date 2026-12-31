@@ -1,5 +1,6 @@
 import { edit_file } from "./tools/edit_file";
 import { get_file } from "./tools/get_file";
+import { input } from "./tools/input";
 
 type executeType =
   | {
@@ -9,6 +10,10 @@ type executeType =
   | {
       name: "read_file";
       arg: Parameters<typeof get_file>[0];
+    }
+  | {
+      name: "input";
+      arg: Parameters<typeof input>[0];
     };
 
 export const executeTools = async ({
@@ -23,5 +28,6 @@ export const executeTools = async ({
       return await get_file(arg);
 
     case "input":
+      return await input();
   }
 };

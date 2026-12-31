@@ -1,8 +1,8 @@
 import { text } from "@clack/prompts";
 
-export const input = async (): Promise<string> => {
+export const input = async (message: string): Promise<string> => {
   const content = await text({
-    message: "prease Input",
+    message,
     withGuide: true,
   });
 
