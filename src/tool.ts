@@ -58,6 +58,13 @@ export const fileTools: OpenAI.Responses.Tool[] = [
     strict: true,
     parameters: {
       type: "object",
+      properties: {
+        message: {
+          type: "string",
+          description: "Please enter a question for the user",
+        },
+      },
+      required: ["message"],
       additionalProperties: false,
     },
   },
