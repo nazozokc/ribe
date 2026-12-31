@@ -28,6 +28,6 @@ export const executeTools = async ({
       return await get_file(arg);
 
     case "input":
-      return await input();
+      return await input(arg);
   }
 };
