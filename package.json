@@ -15,6 +15,7 @@
     "typescript": "^7"
   },
   "dependencies": {
+    "@clack/prompts": "^1.9.1",
     "@openai/agents": "^0.25.0",
     "gunshi": "^0.37.3",
     "openai": "^7.83.0"
