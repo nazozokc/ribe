@@ -5,7 +5,7 @@ export const edit_file = async ({
   path,
   oldText,
   newText,
-}: edit_file_type): Promise<string | undefined> => {
+}: edit_file_type): Promise<string> => {
   try {
     const content = await readFile(path, "utf-8");
 
@@ -15,6 +15,6 @@ export const edit_file = async ({
 
     return "success";
   } catch (error) {
-    return undefined;
+    throw new Error("undefined");
   }
 };

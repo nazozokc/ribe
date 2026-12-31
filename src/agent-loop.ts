@@ -3,6 +3,7 @@ import { fileTools } from "./tool";
 import { edit_file } from "./tools/edit_file";
 import { get_file } from "./tools/get_file";
 import { text } from "@clack/prompts";
+import { executeTools } from "./executeTool";
 
 export const agenthernes = async (usrInput: string): Promise<void> => {
   const client = new OpenAI();
@@ -32,17 +33,7 @@ export const agenthernes = async (usrInput: string): Promise<void> => {
     for (const call of toolCalls) {
       const arg = JSON.parse(call.arguments);
 
-      let result: unknown;
-
-      switch (call.name) {
-        case "edit_file":
-          result = await edit_file(arg);
-          break;
-
-        case "read_file":
-          result = await get_file(arg);
-          break;
-      }
+      const result = await executeTools(call.name, arg);
 
       output.push({
         type: "function_call_output" as const,

@@ -50,4 +50,15 @@ export const fileTools: OpenAI.Responses.Tool[] = [
       additionalProperties: false,
     },
   },
+
+  {
+    type: "function" as const,
+    name: "read_file",
+    description: "Please User Input",
+    strict: true,
+    parameters: {
+      type: "object",
+      additionalProperties: false,
+    },
+  },
 ];
