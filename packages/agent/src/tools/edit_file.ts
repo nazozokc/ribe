@@ -8,6 +8,10 @@ export const edit_file = async ({
 }: edit_file_type): Promise<string> => {
   const content = await readFile(path, "utf-8");
 
+  if (!content) {
+    await writeFile(path, "", "utf-8");
+  }
+
   if (!content.includes(oldText)) {
     throw new Error(`oldText not found: ${path}`);
   }
