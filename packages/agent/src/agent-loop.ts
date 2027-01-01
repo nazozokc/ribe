@@ -38,18 +38,22 @@ export const agenthernes = async (usrInput: string): Promise<void> => {
       switch (call.name) {
         case "edit_file":
           result = await edit_file(arg);
+          console.log(call.name);
           break;
 
         case "read_file":
           result = await get_file(arg);
+          console.log(call.name);
           break;
 
         case "input":
           result = await input(arg);
+          console.log(call.name);
           break;
 
         case "create_file":
           result = await create_file(arg);
+          console.log(call.name);
           break;
 
         default:
