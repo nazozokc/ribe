@@ -1,4 +1,5 @@
 import type { OpenAI } from "openai";
+import mcp from "@ribe/mcp";
 
 export type edit_file_type = {
   path: string;
@@ -6,7 +7,10 @@ export type edit_file_type = {
   newText: string;
 };
 
+const mcpexpand = await mcp();
+
 export const fileTools: OpenAI.Responses.Tool[] = [
+  ...mcpexpand,
   {
     type: "function" as const,
     name: "edit_file",
