@@ -80,6 +80,7 @@ export const agenthernes = async (usrInput: string): Promise<void> => {
     response = await client.responses.create({
       model: "gpt-6-luna",
       previous_response_id: response.id,
+      instructions: "You are assistant with code",
       input: output,
       tools: fileTools,
     });
