@@ -1,13 +1,27 @@
 import { readFile } from "node:fs/promises";
-import { MCP_DIR, McpTypeSchema, type McpType } from "./type";
+import { MCP_DIR, McpTypeSchema, type McpData, type McpType } from "./type";
 
-export const mcp = async (): Promise<void> => {
+export const mcp = async (): Promise<McpData[]> => {
   const content = await readFile(MCP_DIR, "utf-8");
+  const outputdata = [];
 
-  const parse = JSON.parse(content);
-  const schemaCheck = McpTypeSchema.safeParse(parse);
+  const parse: McpType[] = JSON.parse(content);
+  for (const data of parse) {
+    const schemaCheck = McpTypeSchema.safeParse(data);
 
-  if (!schemaCheck.success) {
-    throw new Error(`mcp server config file error ${schemaCheck.error}`);
+    if (!schemaCheck.success) {
+      throw new Error(`mcp server config file error ${schemaCheck.error}`);
+    }
+
+    const object = {
+      type: "mcp",
+      server_label: schemaCheck.data.name,
+      server_description: schemaCheck.data.description,
+      server_url: schemaCheck.data.url,
+    };
+
+    outputdata.push(object);
   }
+
+  return outputdata;
 };

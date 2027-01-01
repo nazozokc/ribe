@@ -11,3 +11,10 @@ export const McpTypeSchema = z.object({
 export type McpType = z.infer<typeof McpTypeSchema>;
 
 export const MCP_DIR = join(homedir(), ".ribe", "mcp.json");
+
+export type McpData = {
+  type: string;
+  server_label: string;
+  server_description: string;
+  server_url: string;
+};
