@@ -2,11 +2,17 @@
   "name": "core",
   "module": "src/index.ts",
   "type": "module",
+  "private": true,
+  "scripts": {
+    "typecheck": "bun check"
+  },
   "devDependencies": {
     "@types/bun": "latest"
   },
   "peerDependencies": {
-    "typescript": "^7",
-    "@ribe/agent": "workspaces:"
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "@ribe/agent": "workspace:*"
   }
 }
