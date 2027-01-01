@@ -2,7 +2,7 @@
 
 import { cli, define } from "gunshi";
 import { text, updateSettings } from "@clack/prompts";
-import { agenthernes } from "./agent-loop";
+import { agenthernes } from "../core/src/index.ts";
 
 const mainCommand = define({
   name: "ribe",
