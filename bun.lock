@@ -24,13 +24,18 @@
         "@types/bun": "latest",
       },
       "peerDependencies": {
+        "@ribe/mcp": "workspace:*",
         "typescript": "^7",
       },
     },
     "packages/core": {
       "name": "ribe",
+      "bin": {
+        "ribe": "./src/index.ts",
+      },
       "dependencies": {
         "@ribe/agent": "workspace:*",
+        "@ribe/mcp": "workspace:*",
       },
       "devDependencies": {
         "@types/bun": "latest",
