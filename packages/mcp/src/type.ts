@@ -6,6 +6,7 @@ export const McpTypeSchema = z.object({
   name: z.string(),
   description: z.string(),
   url: z.string(),
+  required: z.string(),
 });
 
 export type McpType = z.infer<typeof McpTypeSchema>;
@@ -17,4 +18,5 @@ export type McpData = {
   server_label: string;
   server_description: string;
   server_url: string;
+  require_approval: string;
 };

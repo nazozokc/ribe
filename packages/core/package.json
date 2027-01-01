@@ -9,6 +9,7 @@
     "typescript": "^7"
   },
   "dependencies": {
-    "@ribe/agent": "workspace:*"
+    "@ribe/agent": "workspace:*",
+    "@ribe/mcp": "workspace:*"
   }
 }

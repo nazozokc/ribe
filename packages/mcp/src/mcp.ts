@@ -18,6 +18,7 @@ export const mcp = async (): Promise<McpData[]> => {
       server_label: schemaCheck.data.name,
       server_description: schemaCheck.data.description,
       server_url: schemaCheck.data.url,
+      require_approval: schemaCheck.data.required,
     };
 
     outputdata.push(object);
