@@ -53,7 +53,7 @@ export const fileTools: OpenAI.Responses.Tool[] = [
 
   {
     type: "function" as const,
-    name: "read_file",
+    name: "input",
     description: "Please User Input",
     strict: true,
     parameters: {
@@ -65,6 +65,28 @@ export const fileTools: OpenAI.Responses.Tool[] = [
         },
       },
       required: ["message"],
+      additionalProperties: false,
+    },
+  },
+
+  {
+    type: "function" as const,
+    name: "create_file",
+    description: "create file",
+    strict: true,
+    parameters: {
+      type: "object",
+      properties: {
+        path: {
+          type: "string",
+          description: "Please enter a create file path",
+        },
+        newText: {
+          type: "string",
+          description: "enter a new text content",
+        },
+      },
+      required: ["path", "newText"],
       additionalProperties: false,
     },
   },

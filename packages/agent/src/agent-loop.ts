@@ -3,17 +3,17 @@ import { fileTools } from "./tool";
 import { edit_file } from "./tools/edit_file";
 import { input } from "./tools/input";
 import { get_file } from "./tools/get_file";
+import { create_file } from "./tools/create_file";
 
 export const agenthernes = async (usrInput: string): Promise<void> => {
   const client = new OpenAI();
+
   let response = await client.responses.create({
     model: "gpt-6-luna",
     instructions: "You are assistant with code",
     input: usrInput,
     tools: fileTools,
   });
-
-  const history = [];
 
   while (true) {
     const output = [];
@@ -46,6 +46,10 @@ export const agenthernes = async (usrInput: string): Promise<void> => {
 
         case "input":
           result = await input(arg);
+          break;
+
+        case "create_file":
+          result = await create_file(arg);
           break;
 
         default:

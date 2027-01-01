@@ -1,4 +1,4 @@
-import { readFile, writeFile, access } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { type edit_file_type } from "../tool.ts";
 
 export const edit_file = async ({
@@ -6,12 +6,6 @@ export const edit_file = async ({
   oldText,
   newText,
 }: edit_file_type): Promise<string> => {
-  const check = await access(path);
-
-  if (check === undefined) {
-    await writeFile(path, "", "utf-8");
-  }
-
   const content = await readFile(path, "utf-8");
 
   if (!content.includes(oldText)) {
