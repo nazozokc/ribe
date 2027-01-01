@@ -1,6 +1,5 @@
 import OpenAI from "openai";
 import { fileTools } from "./tool";
-import { text } from "@clack/prompts";
 import { edit_file } from "./tools/edit_file";
 import { input } from "./tools/input";
 import { get_file } from "./tools/get_file";

@@ -6,15 +6,15 @@ export const edit_file = async ({
   oldText,
   newText,
 }: edit_file_type): Promise<string> => {
-  try {
-    const content = await readFile(path, "utf-8");
+  const content = await readFile(path, "utf-8");
 
-    const replace = content.replace(oldText, newText);
-
-    await writeFile(path, replace, "utf-8");
-
-    return "success";
-  } catch (error) {
-    throw new Error("undefined");
+  if (!content.includes(oldText)) {
+    throw new Error(`oldText not found: ${path}`);
   }
+
+  const replace = content.replace(oldText, newText);
+
+  await writeFile(path, replace, "utf-8");
+
+  return "success";
 };
