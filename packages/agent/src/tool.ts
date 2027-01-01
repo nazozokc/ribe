@@ -1,5 +1,5 @@
 import type { OpenAI } from "openai";
-import mcp from "@ribe/mcp";
+import { mcp } from "@ribe/mcp";
 
 export type edit_file_type = {
   path: string;
