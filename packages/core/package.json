@@ -1,11 +1,7 @@
 {
-  "name": "core",
+  "name": "ribe",
   "module": "src/index.ts",
   "type": "module",
-  "private": true,
-  "scripts": {
-    "typecheck": "bun check"
-  },
   "devDependencies": {
     "@types/bun": "latest"
   },

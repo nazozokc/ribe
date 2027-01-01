@@ -1,9 +1,9 @@
 import OpenAI from "openai";
 import { fileTools } from "./tool";
-import { edit_file } from "./tools/edit_file";
-import { get_file } from "./tools/get_file";
 import { text } from "@clack/prompts";
-import { executeTools } from "./executeTool";
+import { edit_file } from "./tools/edit_file";
+import { input } from "./tools/input";
+import { get_file } from "./tools/get_file";
 
 export const agenthernes = async (usrInput: string): Promise<void> => {
   const client = new OpenAI();
@@ -14,9 +14,10 @@ export const agenthernes = async (usrInput: string): Promise<void> => {
     tools: fileTools,
   });
 
-  const output = [];
+  const history = [];
 
   while (true) {
+    const output = [];
     if (response.status !== "completed") {
       throw new Error(`Response status: ${response.status}`);
     }
@@ -33,28 +34,42 @@ export const agenthernes = async (usrInput: string): Promise<void> => {
     for (const call of toolCalls) {
       const arg = JSON.parse(call.arguments);
 
-      const result = await executeTools(call.name, arg);
+      let result: unknown;
+
+      switch (call.name) {
+        case "edit_file":
+          result = await edit_file(arg);
+          break;
+
+        case "read_file":
+          result = await get_file(arg);
+          break;
+
+        case "input":
+          result = await input(arg);
+          break;
+
+        default:
+          throw new Error(`Unknown tool: ${call.name}`);
+      }
+
+      let results: string;
+
+      if (result === undefined) {
+        results = "success";
+      } else if (typeof result === "string") {
+        results = result;
+      } else {
+        results = JSON.stringify(result);
+      }
 
       output.push({
         type: "function_call_output" as const,
         call_id: call.call_id,
-        output:
-          result === undefined
-            ? "success"
-            : typeof result === "string"
-              ? result
-              : JSON.stringify(result),
+        output: results,
       });
     }
 
-    const otherInput = await text({
-      message: ">>>",
-      withGuide: true,
-    });
-
-    if (typeof otherInput !== "string") {
-      return;
-    }
     response = await client.responses.create({
       model: "gpt-6-luna",
       previous_response_id: response.id,
