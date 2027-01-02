@@ -32,6 +32,15 @@
         "typescript": "^7",
       },
     },
+    "packages/auth": {
+      "name": "@ribe/auth",
+      "devDependencies": {
+        "@types/bun": "latest",
+      },
+      "peerDependencies": {
+        "typescript": "^7",
+      },
+    },
     "packages/core": {
       "name": "ribe",
       "bin": {
@@ -77,6 +86,8 @@
     "@opentelemetry/api": ["@opentelemetry/api@1.9.1", "", {}, "sha512-gLyJlPHPZYdAk1JENA9LeHejZe1Ti77/pTeFm/nMXmQH/HFZlcS/O2XJB+L8fkbrNSqhdtlvjBVjxwUYanNH5Q=="],
 
     "@ribe/agent": ["@ribe/agent@workspace:packages/agent"],
+
+    "@ribe/auth": ["@ribe/auth@workspace:packages/auth"],
 
     "@ribe/mcp": ["@ribe/mcp@workspace:packages/mcp"],
 
