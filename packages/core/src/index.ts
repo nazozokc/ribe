@@ -3,7 +3,6 @@
 import { cli, define } from "gunshi";
 import { text, updateSettings } from "@clack/prompts";
 import { agenthernes } from "../../agent/src/agent-loop.ts";
-import { type agentInputType } from "../../agent/src/schema.ts";
 
 const mainCommand = define({
   name: "ribe",
@@ -26,7 +25,7 @@ const mainCommand = define({
       if (count === 0) {
         const response = await agenthernes({
           history,
-          input,
+          message: input,
         });
 
         history.push(response);
