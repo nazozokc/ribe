@@ -16,14 +16,12 @@ export const readskills = async (): Promise<returnskillType[] | undefined> => {
 
       const mdmatter = matter.read(dir);
       const parse = skillHeaderSchema.safeParse(mdmatter.data);
-      if (!parse.success) {
-        return undefined;
-      }
+      if (!parse.success) continue;
 
       returnparams.push({
         name: parse.data.name,
         description: parse.data.description,
-        dir,
+        dir: join(SKILL_DIR, skillfolder),
       });
     }
 
