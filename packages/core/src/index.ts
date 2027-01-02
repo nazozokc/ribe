@@ -10,16 +10,18 @@ const mainCommand = define({
   run: async () => {
     updateSettings({ withGuide: false });
 
-    const name = await text({
-      message: ">>>",
-      withGuide: true,
-    });
+    while (true) {
+      const name = await text({
+        message: ">>>",
+        withGuide: true,
+      });
 
-    if (typeof name !== "string") {
-      return;
+      if (typeof name !== "string") {
+        return;
+      }
+
+      await agenthernes(name);
     }
-
-    await agenthernes(name);
   },
 });
 
