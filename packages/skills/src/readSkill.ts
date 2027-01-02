@@ -12,10 +12,10 @@ export const readskills = async (): Promise<returnskillType[] | undefined> => {
       const dir = join(SKILL_DIR, skillfolder, "SKILL.md");
       const challengeaccess = await stat(dir);
 
-      if (!challengeaccess.isDirectory()) continue;
+      if (challengeaccess.isFile()) continue;
 
       const mdmatter = matter.read(dir);
-      const parse = skillHeaderSchema.safeParse(mdmatter);
+      const parse = skillHeaderSchema.safeParse(mdmatter.data);
       if (!parse.success) {
         return undefined;
       }

@@ -22,6 +22,7 @@
       "name": "@ribe/agent",
       "dependencies": {
         "@ribe/mcp": "workspace:*",
+        "@ribe/skills": "workspace:*",
         "execa": "^10.2.1",
       },
       "devDependencies": {
