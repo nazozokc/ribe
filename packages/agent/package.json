@@ -8,5 +8,8 @@
   "peerDependencies": {
     "typescript": "^7",
     "@ribe/mcp": "workspace:*"
+  },
+  "dependencies": {
+    "execa": "^10.2.1"
   }
 }

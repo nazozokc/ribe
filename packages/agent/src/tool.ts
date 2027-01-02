@@ -101,4 +101,26 @@ export const fileTools: OpenAI.Responses.Tool[] = [
       additionalProperties: false,
     },
   },
+
+  {
+    type: "function" as const,
+    name: "bash",
+    description: "execute_command",
+    strict: true,
+    parameters: {
+      type: "object",
+      properties: {
+        command: {
+          type: "string",
+          description: "input command",
+        },
+        cwd: {
+          type: "string",
+          description: "run command cwd",
+        },
+      },
+      required: ["command", "cwd"],
+      additionalProperties: false,
+    },
+  },
 ];

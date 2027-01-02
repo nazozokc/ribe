@@ -4,6 +4,8 @@ import { edit_file } from "./tools/edit_file";
 import { input } from "./tools/input";
 import { get_file } from "./tools/get_file";
 import { create_file } from "./tools/create_file";
+import { bash } from "./tools/bash";
+import { log } from "gunshi/utils";
 
 export const agenthernes = async (usrInput: string): Promise<void> => {
   const client = new OpenAI();
@@ -53,6 +55,11 @@ export const agenthernes = async (usrInput: string): Promise<void> => {
 
         case "create_file":
           result = await create_file(arg);
+          console.log(call.name);
+          break;
+
+        case "execute_command":
+          result = await bash(arg);
           console.log(call.name);
           break;
 
