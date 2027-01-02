@@ -5,9 +5,8 @@ import { input } from "./tools/input";
 import { get_file } from "./tools/get_file";
 import { create_file } from "./tools/create_file";
 import { bash } from "./tools/bash";
-import { log } from "gunshi/utils";
 
-export const agenthernes = async (usrInput: string): Promise<void> => {
+export const agenthernes = async (usrInput: string): Promise<string> => {
   const client = new OpenAI();
 
   let response = await client.responses.create({
@@ -29,7 +28,7 @@ export const agenthernes = async (usrInput: string): Promise<void> => {
 
     if (toolCalls.length === 0) {
       console.log(response.output_text);
-      return;
+      return response.output_text;
     }
 
     for (const call of toolCalls) {
