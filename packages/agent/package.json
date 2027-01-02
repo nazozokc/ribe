@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "execa": "^10.2.1",
-    "@ribe/mcp": "workspace:*"
+    "@ribe/mcp": "workspace:*",
+    "@ribe/skills": "workspace:*"
   }
 }
