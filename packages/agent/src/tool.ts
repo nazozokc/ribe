@@ -7,10 +7,17 @@ export type edit_file_type = {
   newText: string;
 };
 
+let mcptools;
+
 const mcpexpand = await mcp();
+if (mcpexpand === undefined) {
+  mcptools = [];
+} else {
+  mcptools = mcpexpand;
+}
 
 export const fileTools: OpenAI.Responses.Tool[] = [
-  ...mcpexpand,
+  ...mcptools,
   {
     type: "function" as const,
     name: "edit_file",

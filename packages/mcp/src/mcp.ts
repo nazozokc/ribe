@@ -1,7 +1,13 @@
-import { readFile } from "node:fs/promises";
+import { readFile, access } from "node:fs/promises";
 import { MCP_DIR, McpTypeSchema, type McpData, type McpType } from "./type";
 
-export const mcp = async (): Promise<McpData[]> => {
+export const mcp = async (): Promise<McpData[] | undefined> => {
+  try {
+    await access(MCP_DIR);
+  } catch (error) {
+    return undefined;
+  }
+
   const content = await readFile(MCP_DIR, "utf-8");
   const outputdata = [];
 
@@ -24,5 +30,5 @@ export const mcp = async (): Promise<McpData[]> => {
     outputdata.push(object);
   }
 
-  return outputdata;
+  return outputdata as McpData[];
 };
