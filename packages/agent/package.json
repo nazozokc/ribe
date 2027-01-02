@@ -10,6 +10,7 @@
     "@ribe/mcp": "workspace:*"
   },
   "dependencies": {
-    "execa": "^10.2.1"
+    "execa": "^10.2.1",
+    "@ribe/mcp": "workspace:*"
   }
 }

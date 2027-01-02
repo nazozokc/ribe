@@ -64,7 +64,7 @@ export const fileTools: OpenAI.Responses.Tool[] = [
 
   {
     type: "function" as const,
-    name: "input",
+    name: "second_input",
     description: "Please User Input",
     strict: true,
     parameters: {

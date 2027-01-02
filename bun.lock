@@ -21,6 +21,7 @@
     "packages/agent": {
       "name": "@ribe/agent",
       "dependencies": {
+        "@ribe/mcp": "workspace:*",
         "execa": "^10.2.1",
       },
       "devDependencies": {
@@ -38,7 +39,6 @@
       },
       "dependencies": {
         "@ribe/agent": "workspace:*",
-        "@ribe/mcp": "workspace:*",
       },
       "devDependencies": {
         "@types/bun": "latest",

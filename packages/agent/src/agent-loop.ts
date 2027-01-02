@@ -1,11 +1,11 @@
 import OpenAI from "openai";
 import { fileTools } from "./tool";
 import { edit_file } from "./tools/edit_file";
-import { input } from "./tools/input";
 import { get_file } from "./tools/get_file";
 import { create_file } from "./tools/create_file";
 import { bash } from "./tools/bash";
 import type { agentInputType } from "./schema";
+import { secondinput } from "./tools/secondinput";
 
 export const agenthernes = async ({
   history,
@@ -56,8 +56,8 @@ export const agenthernes = async ({
           console.log(call.name);
           break;
 
-        case "input":
-          result = await input(arg);
+        case "second_input":
+          result = await secondinput(arg);
           console.log(call.name);
           break;
 

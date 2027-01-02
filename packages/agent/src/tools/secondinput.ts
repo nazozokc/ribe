@@ -4,7 +4,7 @@ type inputType = {
   message: string;
 };
 
-export const input = async ({ message }: inputType): Promise<string> => {
+export const secondinput = async ({ message }: inputType): Promise<string> => {
   const content = await text({
     message,
     withGuide: true,
