@@ -9,7 +9,6 @@ const mainCommand = define({
 
   run: async () => {
     updateSettings({ withGuide: false });
-    let count: number = 0;
     const history: string[] = [];
 
     while (true) {
@@ -22,17 +21,12 @@ const mainCommand = define({
         return;
       }
 
-      if (count === 0) {
-        const response = await agenthernes({
-          history,
-          message: input,
-        });
+      const response = await agenthernes({
+        history,
+        message: input,
+      });
 
-        history.push(response);
-      } else {
-      }
-
-      count++;
+      history.push(response);
 
       continue;
     }
