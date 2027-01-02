@@ -1,5 +1,6 @@
 import type { OpenAI } from "openai";
 import { mcp } from "@ribe/mcp";
+import { readskills } from "@ribe/skills";
 
 export type edit_file_type = {
   path: string;
@@ -16,8 +17,29 @@ if (mcpexpand === undefined) {
   mcptools = mcpexpand;
 }
 
+const skillexpand = await readskills();
+let skilltools;
+if (skillexpand === undefined) {
+  skilltools = [];
+} else {
+  skilltools = skillexpand.map((skill) => ({
+    type: "shell",
+    environment: {
+      type: "local",
+      skills: [
+        {
+          name: skill.name,
+          description: skill.description,
+          path: skill.dir,
+        },
+      ],
+    },
+  }));
+}
+
 export const fileTools: OpenAI.Responses.Tool[] = [
   ...mcptools,
+  ...skilltools,
   {
     type: "function" as const,
     name: "edit_file",
