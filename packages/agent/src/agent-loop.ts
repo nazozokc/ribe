@@ -5,14 +5,23 @@ import { input } from "./tools/input";
 import { get_file } from "./tools/get_file";
 import { create_file } from "./tools/create_file";
 import { bash } from "./tools/bash";
+import type { agentInputType } from "./schema";
 
-export const agenthernes = async (usrInput: string): Promise<string> => {
+export const agenthernes = async ({
+  history,
+  message,
+}: agentInputType): Promise<string> => {
   const client = new OpenAI();
+  const usrInput: agentInputType = {
+    history,
+    message,
+  };
+  const input = JSON.stringify(usrInput, null, 2);
 
   let response = await client.responses.create({
     model: "gpt-6-luna",
     instructions: "You are assistant with code",
-    input: usrInput,
+    input,
     tools: fileTools,
   });
 

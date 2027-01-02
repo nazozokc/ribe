@@ -3,6 +3,7 @@
 import { cli, define } from "gunshi";
 import { text, updateSettings } from "@clack/prompts";
 import { agenthernes } from "../../agent/src/agent-loop.ts";
+import { type agentInputType } from "../../agent/src/schema.ts";
 
 const mainCommand = define({
   name: "ribe",
@@ -10,10 +11,9 @@ const mainCommand = define({
   run: async () => {
     updateSettings({ withGuide: false });
     let count: number = 0;
-    const history = [];
+    const history: string[] = [];
 
     while (true) {
-      let res: string;
       const input = await text({
         message: ">>>",
         withGuide: true,
@@ -24,20 +24,17 @@ const mainCommand = define({
       }
 
       if (count === 0) {
-        res = input;
-      } else {
-        const inputwithhistory = {
+        const response = await agenthernes({
           history,
           input,
-        };
+        });
 
-        res = inputwithhistory;
+        history.push(response);
+      } else {
       }
 
-      const response = await agenthernes(res);
       count++;
 
-      history.push(response);
       continue;
     }
   },

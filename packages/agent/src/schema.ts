@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const inputSchema = z.object({
-  history: z.string().optional(),
+  history: z.array(z.string()).optional(),
   message: z.string(),
 });
 
